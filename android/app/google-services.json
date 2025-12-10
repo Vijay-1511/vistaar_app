@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "869193100288",
+    "project_id": "vistaar-app-5787d",
+    "storage_bucket": "vistaar-app-5787d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:869193100288:android:f604718b9db1745a61fce5",
+        "android_client_info": {
+          "package_name": "com.example.vistaar_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCYm0rLfsKE6ogXc_2TvJdxGFfre2rqC2k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
