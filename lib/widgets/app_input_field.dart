@@ -15,7 +15,7 @@ class AppInputField extends StatelessWidget {
     required this.hintText,
     this.prefixText,
     this.maxLength,
-    this.keyboardType = TextInputType.text, // ✅ default TEXT
+    this.keyboardType = TextInputType.text, 
     this.inputFormatters,
   });
 

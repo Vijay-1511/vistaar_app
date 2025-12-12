@@ -18,7 +18,6 @@ class AuthService {
         phoneNumber: phone,
         timeout: timeout,
         verificationCompleted: (PhoneAuthCredential credential) async {
-          // Auto sign-in: sign in with credential
           await _auth.signInWithCredential(credential);
         },
         verificationFailed: (e) {
@@ -28,7 +27,6 @@ class AuthService {
           onCodeSent(verificationId);
         },
         codeAutoRetrievalTimeout: (verificationId) {
-          // timeout, nothing to do
         },
       );
     } catch (e) {
@@ -49,7 +47,6 @@ class AuthService {
 
   Future<void> signOut() => _auth.signOut();
 
-  /// Ensure a user document exists in `users/{uid}` with basic fields.
   Future<void> ensureUserDoc({required String uid, String? phone, String? name}) async {
     final ref = _firestore.collection('users').doc(uid);
     final snap = await ref.get();

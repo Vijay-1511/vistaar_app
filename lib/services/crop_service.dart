@@ -23,7 +23,10 @@ class CropService {
         .orderBy('createdAt', descending: true)
         .snapshots()
         .map((snap) => snap.docs
-            .map((d) => {'id': d.id, ...d.data() as Map<String, dynamic>})
+            .map((d) => {
+                  'id': d.id,
+                  ...d.data(),   
+                })
             .toList());
   }
 

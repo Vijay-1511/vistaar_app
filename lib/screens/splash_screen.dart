@@ -1,35 +1,3 @@
-// import 'package:flutter/material.dart';
-// import 'package:flutter_riverpod/flutter_riverpod.dart';
-// import '../providers/auth_provider.dart';
-// import 'login_screen.dart';
-// import 'home_screen.dart';
-
-// class SplashScreen extends ConsumerWidget {
-//   static const routeName = '/';
-//   const SplashScreen({super.key});
-
-//   @override
-//   Widget build(BuildContext context, WidgetRef ref) {
-//     final auth = ref.watch(authProvider);
-    
-//     WidgetsBinding.instance.addPostFrameCallback((_) {
-//       if (auth.user != null) {
-//         Navigator.pushReplacementNamed(context, HomeScreen.routeName);
-//       } else {
-//         Navigator.pushReplacementNamed(context, LoginScreen.routeName);
-//       }
-      
-//     });
-
-//     return const Scaffold(
-//       body: Center(
-//         child: CircularProgressIndicator(),
-//       ),
-//     );
-//   }
-// }
-
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../providers/auth_provider.dart';

@@ -26,10 +26,13 @@ class _AddCropScreenState extends ConsumerState<AddCropScreen> {
 
   Future<void> _save() async {
     final name = _nameCtrl.text.trim();
+
     if (name.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Enter crop name')));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Enter crop name')));
       return;
     }
+
     setState(() => _loading = true);
     try {
       await ref.read(cropProvider.notifier).addCrop({
@@ -37,43 +40,96 @@ class _AddCropScreenState extends ConsumerState<AddCropScreen> {
         'type': _typeCtrl.text.trim(),
         'season': _seasonCtrl.text.trim(),
       });
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Crop added')));
+
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Crop added')));
       Navigator.pop(context);
     } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Error: $e')));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Error: $e')));
     } finally {
       setState(() => _loading = false);
     }
   }
 
+  InputDecoration _inputDecoration(String label, IconData icon) {
+    return InputDecoration(
+      labelText: label,
+      prefixIcon: Icon(icon, color: Colors.green),
+      filled: true,
+      fillColor: Colors.green.shade50,
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: BorderSide(color: Colors.green.shade300),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: BorderSide(color: Colors.green.shade300),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: Colors.green, width: 2),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Add Crop')),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Card(
-          elevation: 4,
-          child: Padding(
-            padding: const EdgeInsets.all(14),
-            child: Column(
-              children: [
-                TextField(controller: _nameCtrl, decoration: const InputDecoration(labelText: 'Crop name', border: OutlineInputBorder())),
-                const SizedBox(height: 10),
-                TextField(controller: _typeCtrl, decoration: const InputDecoration(labelText: 'Type (e.g. Vegetable, Fruit)', border: OutlineInputBorder())),
-                const SizedBox(height: 10),
-                TextField(controller: _seasonCtrl, decoration: const InputDecoration(labelText: 'Season', border: OutlineInputBorder())),
-                const SizedBox(height: 14),
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    onPressed: _loading ? null : _save,
-                    child: _loading ? const CircularProgressIndicator(color: Colors.white) : const Text('Save Crop'),
-                  ),
-                )
-              ],
+      appBar: AppBar(
+        title: const Text("Add Crop"),
+        backgroundColor: Colors.green,
+        foregroundColor: Colors.white,
+        centerTitle: true,
+      ),
+
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          children: [
+            // Crop Name
+            TextField(
+              controller: _nameCtrl,
+              decoration: _inputDecoration("Crop Name", Icons.grass),
             ),
-          ),
+            const SizedBox(height: 15),
+
+            // Type
+            TextField(
+              controller: _typeCtrl,
+              decoration:
+                  _inputDecoration("Type (e.g. Vegetable, Fruit)", Icons.category),
+            ),
+            const SizedBox(height: 15),
+
+            // Season
+            TextField(
+              controller: _seasonCtrl,
+              decoration: _inputDecoration("Season", Icons.sunny),
+            ),
+            const SizedBox(height: 25),
+
+            // Save Button
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+                onPressed: _loading ? null : _save,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.green,
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+                child: _loading
+                    ? const CircularProgressIndicator(color: Colors.white)
+                    : const Text(
+                        "Save Crop",
+                        style: TextStyle(fontSize: 16, color: Colors.white),
+                      ),
+              ),
+            )
+          ],
         ),
       ),
     );

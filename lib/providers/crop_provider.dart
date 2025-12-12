@@ -6,7 +6,7 @@ import 'auth_provider.dart';
 // crop service provider
 final cropServiceProvider = Provider((ref) => CropService());
 
-/// Stream provider that depends on the current user
+
 final userCropsStreamProvider = StreamProvider.autoDispose<List<Map<String, dynamic>>>((ref) {
   final auth = ref.watch(authProvider);
   final service = ref.read(cropServiceProvider);
